@@ -60,7 +60,7 @@ def ask_solar(chat_history):
     api_messages = [{"role": "system", "content": SYSTEM_PROMPT}] + chat_history
 
     stream = client.chat.completions.create(
-        model="solar-open2",       # 모델 이름은 그대로 사용해요 (바꾸지 않아요)
+        model="solar-pro3",         # Upstage 콘솔에서 확인한 실제 사용 가능한 모델명이에요
         messages=api_messages,
         stream=True,               # 답을 한 번에 받지 않고 조각조각(스트리밍) 받아요
         reasoning_effort="none",   # 추론(생각) 기능을 꺼서 답이 더 빨리 나오게 해요
