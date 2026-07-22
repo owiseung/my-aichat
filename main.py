@@ -63,7 +63,7 @@ def ask_solar(chat_history):
         model="solar-pro3",         # Upstage 콘솔에서 확인한 실제 사용 가능한 모델명이에요
         messages=api_messages,
         stream=True,               # 답을 한 번에 받지 않고 조각조각(스트리밍) 받아요
-        reasoning_effort="none",   # 추론(생각) 기능을 꺼서 답이 더 빨리 나오게 해요
+        reasoning_effort="minimal",   # 추론(생각) 기능을 꺼서 답이 더 빨리 나오게 해요
     )
 
     for chunk in stream:
