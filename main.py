@@ -67,6 +67,11 @@ def ask_solar(chat_history):
     )
 
     for chunk in stream:
+        # 일부 응답 조각(chunk)은 choices가 비어있을 수 있어요 (예: 스트림 맨 끝 조각).
+        # 비어있으면 건너뛰어서, "리스트 인덱스 범위 초과" 같은 오류를 방지해요.
+        if not chunk.choices:
+            continue
+
         # 조각(chunk) 안에 실제로 나온 글자가 있으면 그 글자만 꺼내서 내보내요
         delta = chunk.choices[0].delta.content
         if delta:
@@ -90,11 +95,15 @@ if user_input:
             # st.write_stream은 ask_solar가 내보내는 글자 조각들을
             # 실시간으로 이어 붙여서 화면에 보여주고, 완성된 전체 답을 돌려줘요
             full_response = st.write_stream(ask_solar(st.session_state.messages))
-        except Exception:
+        except Exception as error:
             # API 요청이 실패하면(키 오류, 네트워크 오류, 서버 오류 등)
             # 오류 화면을 그대로 보여주지 않고, 친절한 한국어 안내만 보여줘요
             full_response = "😥 지금은 답변을 가져오지 못했어요. 잠시 후 다시 시도해 주세요."
             st.error(full_response)
+
+            # ↓↓↓ 원인 파악용 임시 코드예요. 문제를 다 고친 뒤에는 지워도 돼요. ↓↓↓
+            with st.expander("🔍 자세한 오류 내용 보기 (디버깅용)"):
+                st.code(str(error))
 
     # 3) AI의 답변도 대화 기록에 저장해서, 다음 질문에 이어서 답할 수 있게 해요
     st.session_state.messages.append({"role": "assistant", "content": full_response})
